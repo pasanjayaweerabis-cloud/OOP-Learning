@@ -5,21 +5,111 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
-    Fruits fru1 = new Mango();
 
-    fru1.eat();
-    fru1.buy();
+        //Abstraction
 
-    Mango newMan = new Mango();
+        // Classes inherit
+        Students s1 = new Students();
+        s1.studentName();
+        s1.status();
 
-    newMan.eat();
-    newMan.buy();
-    newMan.sell();
+        // Interfaces inherit
+        State st1 = new State();
+        st1.acsesPresident();
+        st1.countryStatus();
+        st1.pain();
 
-        LocalDate date = LocalDate.now();
-        System.out.println(date);
-        LocalTime time = LocalTime.now();
-        System.out.println(time);
+
+
+
+
+
+
+
+
+
+
+
+
+
+//      // Polymorphism
+//
+//      //Method Over Loading
+//      Books b2 = new Books();
+//      b2.read();
+//      b2.read("pasan","jagath");
+//      b2.read(2,4);
+//
+//      //Method Overriding
+//      Books b1 = new AbaYaluwo(); // Up-casting
+//      b1.read();
+//
+//      AbaYaluwo a1 = (AbaYaluwo) b1; // Down-casting
+
+
+
+
+
+
+
+
+
+
+
+//      //Encapsulation
+//      AbaYaluwo a1 = new AbaYaluwo();
+//
+//      a1.setBookname("Sherlock Holmes");
+//
+//        System.out.println(a1.getBookname());
+
+
+      // Inheritance
+//    Books b1 = new Books();
+//    b1.read();
+//
+//    AbaYaluwo aba = new AbaYaluwo();
+//    aba.fewRead();
+//    aba.read();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//    Fruits fru1 = new Mango();
+//
+//    fru1.eat();
+//    fru1.buy();
+//
+//    Mango newMan = new Mango();
+//
+//    newMan.eat();
+//    newMan.buy();
+//    newMan.sell();
+//
+//
+//        LocalDate date = LocalDate.now();
+//        System.out.println(date);
+//        LocalTime time = LocalTime.now();
+//        System.out.println(time);
 
 //        LocalDateTime and like that stuffs also have
 

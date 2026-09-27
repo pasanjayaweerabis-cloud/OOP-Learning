@@ -1,292 +1,225 @@
-# ☕ Java OOP Concepts
+# OOP Concept
+1. Inheritance
+2. Encapsulation
+3. Polymorphism
+4. Abstraction
 
-> **4 Pillars of OOP:**
-> 1. **Inheritance**
-> 2. **Encapsulation**
-> 3. **Polymorphism**
-> 4. **Abstraction**
 
----
+## 1. Inheritance
 
-## 1. 🧬 Inheritance
-
-**Inheritance** lets the current class **use the members (variables & methods) of another class**.
-
-It always involves **2 classes**:
-- **Source class** → **Super Class** (Parent Class)
-- **User class** → **Sub Class** (Child Class)
-
-**Syntax:**
-```java
+Syntax,<br>
 public class Car extends Vehicle {
 }
-```
-Here, `Car` (**sub class**) uses the things of `Vehicle` (**super class**).
+- in the java we can not do multiple inheritance
+  - wrong - public class Car extends Vehicle , User {
+    }
+- Use stuffs in another class inside current Class
+  <br><br>
+- Involving 2 classes and ,<br>
+  - Source Class = Super Class (Parent Class)
+  - User Class = Sub Class (Child Class)
+    <br><br>
+- We use this concept as , ( Inheriting )
+  - Class B <b>extends</b> Class A <br>
+    (here Class B use the things of Class A)
+  - Important - In Java multiclass inheriting (extending)
+    is not allowed.(class C extend A,C wrong)
+  - After extend keyword we can use Classes only.
+- We can only use as multiple interfaces only
+- If a Class is a final (public final class ) then it
+  can not be a super class of another class.
 
-### Rules
-- Only **classes** can come after the **`extends`** keyword.
-- ❌ Java does **NOT** allow **multiple inheritance** with classes:
-```java
-  public class Car extends Vehicle, User { }   // WRONG
-```
-- ✅ Multiple inheritance is possible **only with interfaces**, using the **`implements`** keyword.
-- A **`final` class** (`public final class`) **cannot be a super class** of another class.
+- To inherit multiple interfaces we use implement key word.
 
-> 💡 **Quick Recall:** `extends` = **one class only** | `implements` = **many interfaces**
-
----
-
-## 2. 🔒 Encapsulation
-
-**Encapsulation** is used to **hide sensitive data**.
-
-To encapsulate, we do **two things**:
-1. Make variables **`private`**
-2. Use **getters** and **setters**
-
-- A **`private`** variable **cannot be accessed directly** from outside the class.
-- We can create a **get** and **set** method for each variable separately, to access the data safely.
-
-**`User.java`**
-```java
-public class User {
-    private String userName;
-    private String userID;
-    private String email;
+## 2. Encapsulation
+- This use for the Hide Sensitive Data.
+- There have two things we do for this when Encapsulate,
+  1. Verifiable make as private
+  2. Use getters and setters
+- When a make a variable as private we can not access that in normal way.
+- We can Ser get and set method specifically or once we can access all the data too
+- Example Structure,
+  <br><br>
+  - Under User.java class,<br><br>
+    public class User {<br>
+    private String userName;<br>
+    private String userID;<br>
+    private String email;<br>
     private String password;
+    <br>
 
-    // Getter → no parameters, only a return type
-    public String getUserName() {
-        return userName;
+
+// Getting , no need parameters just need return type<br>
+public String getUserName(){<br>
+return  userName;<br>
+}
+
+// Setting<br>
+public void setUserName(String userName){<br>
+this.userName = userName;<br>
+System.out.println(userName);<br>
+System.out.println(this.userName);<br>
+}
+
+
+}
+
+- Under Main.java class,<br><br>
+  public class Main {<br>
+  public static void main(String[] args) {<br>
+  User user1 = new User();<br>
+  user1.setUserName("Pasan Jayaweera");<br>
+  System.out.println("User Name : " + user1.getUserName());<br>
+  }
+  }
+
+
+## 3. Polymorphism
+
+- Single interface many forms
+- <b>Method overloading</b>, means make many methods from same name but different parameter count or types in same Class.
+- <b>Method overriding</b>, means copy a method of the super class and it paste in the sub class and just change the body.
+- <b>Up casting</b> - Vehicle car1 = new Car(); (Make an subClass object referencing Super Class)(loku ekata podi eka danawa)
+- <b>Down casting</b> - Car car = (Car)car1  (After upcasting we can do downcastinf that already created object like this);
+- There have two types or Polymorphism
+  1. Compile time polymorphism (Method Overloading)
+  2. Run Time polymorphism (Method OverRiding)
+  - Example Structure,<br>
+    - Car car1 = new Car();<br>
+      car1.carAction();<br><br>
+
+      Vehicle v1 = new Vehicle();<br>
+      v1.carAction();<br><br>
+
+      Vehicle newCar = new Car(); // Single Interface and many forms<br>
+      newCar.carAction();// This is Polymorphism, Run Car()<br>
+      newCar.userName();// Run Vehicle (Super Class)<br>
+
+
+## 4. Abstraction
+Part 1,(Abstract Class)
+- Abstraction is Process of hiding certain data and showing only essential data to user
+- Like, User only see the method and know  there have some process but user not sea the process
+- There have two things to reach for Abstraction,
+  1. using Abstract class (use abstract keyword in a class)
+  2. using Interfaces (public interface making(); ) ,(Interfaces haven't body)
+- Abstract Class, means a class with abstract methods or mix of both abstract and normal methods
+- We can't make objects from any abstract class...
+- We can use abstract methods only inside an abstract class.
+- Abstract Methods can not have a body.
+- abstract is a non-access modifier.
+- We keep that body in a subclass as making inherit.
+- To access an abstract class we must be an inherit from another class.becuase body placed in another class of that abstract methods.
+- Example ,
+  - Abstracted Class,(Super Class)
+    abstract public class Animals{
+
+    public abstract void makeSound();//only method signature
+
+    public void eat(){
+    System.out.println("Eating");
     }
 
-    // Setter → takes a parameter, returns void
-    public void setUserName(String userName) {
-        this.userName = userName;
     }
-}
-```
+  - Inherited Class, (Sub Class)
+    public class Peacock extends Animals{
 
-**`Main.java`**
-```java
-public class Main {
-    public static void main(String[] args) {
-        User user1 = new User();
-        user1.setUserName("Pasan Jayaweera");
-        System.out.println("User Name : " + user1.getUserName());
+    public void makeSound(){
+    System.out.println("Yoho....");
     }
-}
-```
 
-> 💡 **Quick Recall:** **private variables + public getters/setters** = Encapsulation
-
----
-
-## 3. 🎭 Polymorphism
-
-**Polymorphism** = **"Single interface, many forms."**
-
-### Two Types
-| Type | Also Called | How |
-|------|-------------|-----|
-| **Compile-time** polymorphism | **Method Overloading** | **Same method name**, but **different parameter count or types**, in the **same class** |
-| **Run-time** polymorphism | **Method Overriding** | Copy a method of the **super class** into the **sub class** (same signature) and **change only the body** |
-
-### Upcasting & Downcasting
-- **Upcasting** → A **super class reference** holds a **sub class object**
-  *(loku ekata podi eka danawa)*
-```java
-  Vehicle car1 = new Car();
-```
-- **Downcasting** → After upcasting, convert that object back to the sub class type
-```java
-  Car car = (Car) car1;
-```
-
-### Example
-```java
-Car car1 = new Car();
-car1.carAction();          // Runs Car's method
-
-Vehicle v1 = new Vehicle();
-v1.carAction();            // Runs Vehicle's method
-
-Vehicle newCar = new Car(); // Single interface, many forms
-newCar.carAction();        // Polymorphism → runs Car's (overridden) method
-newCar.userName();         // Not overridden → runs Vehicle's (super class) method
-```
-
-> 💡 **Quick Recall:** **Overloading = compile time** | **Overriding = run time**
-
----
-
-## 4. 🎨 Abstraction
-
-**Abstraction** is the process of **hiding certain details** and **showing only the essential information** to the user.
-👉 The user only sees the **method** and knows some process happens, but **does not see how** it happens.
-
-There are **two ways** to achieve abstraction:
-1. **Abstract classes** → using the **`abstract`** keyword
-2. **Interfaces** → using the **`interface`** keyword
-
----
-
-### Part 1: Abstract Class
-
-- An **abstract class** can have **abstract methods**, **normal methods**, or **both**.
-- ❌ We **cannot create objects** from an abstract class.
-- **Abstract methods** can only exist **inside an abstract class**.
-- Abstract methods **cannot have a body** (only the **method signature**).
-- **`abstract`** is a **non-access modifier**.
-- The **body** is written in a **sub class** by **inheriting** the abstract class.
-- So, to use an abstract class, **another class must inherit (`extends`) it**.
-
-**Abstract Class (Super Class)**
-```java
-abstract public class Animals {
-
-    public abstract void makeSound(); // only method signature
-
-    public void eat() {
-        System.out.println("Eating");
     }
-}
-```
+- Inside the Sub class override the abstract method where declared in abstract class before.
+- When override it inside the inherited subclass just declare as a normal method what is remove that abstract keyword from that method signature.
+- public class Main {
+  public static void main(String[] args) {
 
-**Inherited Class (Sub Class)**
-```java
-public class Peacock extends Animals {
+  Peacock peac1 = new Peacock();
+  peac1.makeSound();
 
-    public void makeSound() {
-        System.out.println("Yoho....");
+Part 2,(Interfaces)
+- Syntax,
+  - public interface Animal{
     }
-}
-```
-- Inside the sub class, **override** the abstract method.
-- When overriding, write it as a **normal method** → just **remove the `abstract` keyword**.
+- final varible means we can not change value again.
+- Inside the interface ,
+  - If we dicrelar a method signature in an interface it will become a abstracted method and no need to use abstrac key word.
+  - But , if we create a method with a body and relavent upported modifier such as default, static, or private then it is not abstracted method.
+  - Example ,
+    - Abstracted
+      interface Vehicle {
+      void move();
+      }
+    - Not Abstracted
+      interface Vehicle {
+      default void move() {   // not abstract
+      System.out.println("Vehicle is moving");
+      }
+      }
+    - Simpley,
+      - void move(); → automatically abstract
+      - default void move() { ... } → not abstract
 
-**Main**
-```java
-public class Main {
-    public static void main(String[] args) {
-        Peacock peac1 = new Peacock();
-        peac1.makeSound();
-    }
-}
-```
+  - We can declare the varibles in Inteface those variables become final automatically.
+    - Interface variable → automatically public static final.
+    - interface Vehicle {
+      int wheels = 4;
+      }
+    - Java automatically treats it as:
 
----
-
-### Part 2: Interfaces
-
-**Syntax:**
-```java
-public interface Animal {
-}
-```
-
-#### Methods inside an Interface
-- A method with **only a signature** → automatically **`public abstract`** (no need for the `abstract` keyword).
-- A method **with a body** using a supported modifier like **`default`**, **`static`**, or **`private`** → **NOT abstract**.
-
-```java
-interface Vehicle {
-    void move();                 // → automatically abstract
-}
-
-interface Vehicle {
-    default void move() {        // → NOT abstract
-        System.out.println("Vehicle is moving");
-    }
-}
-```
-
-#### Variables inside an Interface
-- A **`final`** variable means its **value cannot be changed** again.
-- Interface variables are automatically **`public static final`**.
-- ❌ We **cannot** make interface variables **non-final**.
-
-```java
-interface Vehicle {
-    int wheels = 4;
-}
-// Java treats it as:
-interface Vehicle {
+    interface Vehicle {
     public static final int wheels = 4;
-}
-```
-
-#### Implementing an Interface
-- ❌ We **cannot** use **`extends`** to inherit an interface into a class.
-- ✅ We **must** use **`implements`**.
-
-```java
-public interface Fruits {
-    public void eat();                     // abstract
-
-    public default void buy() {            // not abstract
-        System.out.println("I am gonna buy a fruit.");
     }
+  - We can not make interface variables as non-final variable.
 
-    String name = "Pasan";                 // public static final
+- Interface method without a body → automatically public abstract.
+- Interface variable → automatically public static final.
+- to inherit Interface we can not use extends keyword.
+- We must use , implements keyword.
+
+- public class Main {
+  public static void main(String[] args) {
+
+  Fruits fru1 = new Mango();
+
+  fru1.eat();
+  fru1.buy();
+
+  Mango newMan = new Mango();
+
+  newMan.eat();
+  newMan.buy();
+  newMan.sell();
+
+- public interface Fruits {
+  public void eat();
+
+  public default void buy(){
+  System.out.println("I am gonna buy a fruit.");
+  }
+
+  String name = "Pasan";
+
 }
-```
 
-```java
-public class Mango implements Fruits {
+- public class Mango implements Fruits {
+  public void sell(){
+  System.out.println("I am selling the Mango.");
+  }
 
-    public void sell() {
-        System.out.println("I am selling the Mango.");
-    }
+  public void eat(){
+  System.out.println("I am eating...");
+  }
 
-    public void eat() {
-        System.out.println("I am eating...");
-    }
 }
-```
 
-```java
-public class Main {
-    public static void main(String[] args) {
+- We can not do multiple extends for classes
+- We can do multiple implements for interfaces
+- We can do one extends and also multiple implements interfaces
 
-        Fruits fru1 = new Mango();   // Upcasting
-        fru1.eat();
-        fru1.buy();
-        // fru1.sell();  ❌ Not available through a Fruits reference
-
-        Mango newMan = new Mango();
-        newMan.eat();
-        newMan.buy();
-        newMan.sell();
-    }
-}
-```
-
----
-
-### ✅ `extends` vs `implements` Rules
-*(Here `Fruit` = class, `Buyer` & `Seller` = interfaces)*
-
-| Code | Result |
-|------|--------|
-| `class Mango extends Fruit {}` | ✅ Correct |
-| `class Mango extends Fruit, Plant {}` | ❌ Wrong (multiple classes) |
-| `class Mango implements Buyer {}` | ✅ Correct |
-| `class Mango implements Buyer, Seller {}` | ✅ Correct |
-| `class Mango extends Fruit implements Buyer, Seller {}` | ✅ Correct |
-
-> 💡 **Quick Recall:**
-> - **One `extends`** only (classes)
-> - **Many `implements`** allowed (interfaces)
-> - **Both together** is allowed → `extends` first, then `implements`
-
----
-
-## 🧠 Final Summary
-
-| Pillar | One-Line Meaning | Key Words |
-|--------|------------------|-----------|
-| **Inheritance** | Use another class's members | `extends`, `implements` |
-| **Encapsulation** | Hide sensitive data | `private`, getters, setters |
-| **Polymorphism** | One interface, many forms | Overloading, Overriding, Upcasting |
-| **Abstraction** | Hide details, show only essentials | `abstract`, `interface` |
+- Examples,
+  - public class Mango extends Fruits{} Correct
+  - public class Mango extends Fruits,Buyers{} Wrong
+  - public class Mango implements Fruits{} Correct
+  - public class Mango implements Fruits,Buyers Correct
+  - public class Mango extends Fruits implements Buyers,Sellers Correct
